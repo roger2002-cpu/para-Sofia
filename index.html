@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Sofía · 2027</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Música de fondo: coloca tu archivo musica.mp3 en la misma carpeta -->
+    <audio id="bgMusic" autoplay loop preload="auto">
+        <source src="musica.mp3.mpeg" type="audio/mpeg">
+    </audio>
+
+    <!-- Botón flotante para pausar o continuar la música -->
+    <button id="musicToggle" class="music-btn" title="Música">🎵 <span id="musicStatus">Pausar</span></button>
+
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- Animación de Brindis Virtual -->
+    <div id="toastOverlay" class="toast-overlay">
+        <div class="toast-glasses">
+            <span class="glass left-glass">🥂</span>
+            <span class="glass right-glass">🥂</span>
+        </div>
+        <p class="toast-text">¡Salud por todo lo bonito que te espera en el 2027!</p>
+    </div>
+
+    <div class="container">
+        <div class="card" id="card">
+            <span class="year-badge">2027</span>
+
+            <!-- Contador en tiempo real -->
+            <div id="countdown" class="countdown">
+                <div class="time-box"><span id="days">00</span><small>días</small></div>
+                <div class="time-box"><span id="hours">00</span><small>hrs</small></div>
+                <div class="time-box"><span id="minutes">00</span><small>min</small></div>
+                <div class="time-box"><span id="seconds">00</span><small>seg</small></div>
+            </div>
+
+            <h1 class="title">Hola, Sofía</h1>
+            <p class="subtitle">
+                Sé que el tiempo pasa rápido y que hace mucho no conversamos, pero cerrando este año te recordé con mucho cariño y quise hacerte este pequeño detalle.
+            </p>
+            
+            <button id="revealBtn" class="btn">Abrir mi mensaje ✨</button>
+
+            <div id="hiddenMessage" class="hidden-message">
+                <!-- Texto con efecto máquina de escribir -->
+                <p class="typewriter-text"><span id="typedText"></span><span class="cursor">|</span></p>
+
+                <!-- 1. Cápsula de 3 sobres interactivos -->
+                <p class="section-label">Toca cada sobre para abrirlo:</p>
+                <div class="envelopes-grid">
+                    <div class="envelope" data-title="Paz" data-msg="Que tengas calma para lo que no puedes controlar y luz para todo lo que venga.">
+                        <div class="env-icon">✉️</div>
+                        <span class="env-label">Sobre 1</span>
+                    </div>
+                    <div class="envelope" data-title="Risas" data-msg="Que el 2027 te regale tardes inolvidables, buena música y personas que sumen bonito.">
+                        <div class="env-icon">✉️</div>
+                        <span class="env-label">Sobre 2</span>
+                    </div>
+                    <div class="envelope" data-title="Metas" data-msg="Que eso que tanto llevas pensando en silencio, por fin se te cumpla.">
+                        <div class="env-icon">✉️</div>
+                        <span class="env-label">Sobre 3</span>
+                    </div>
+                </div>
+                <div id="envelopeContent" class="envelope-content"></div>
+
+                <!-- 2. Galleta de la fortuna digital -->
+                <div class="fortune-box">
+                    <button id="fortuneBtn" class="btn-secondary">🥠 Sacar una frase para tu año</button>
+                    <p id="fortuneText" class="fortune-text"></p>
+                </div>
+
+                <!-- 3. Brindis virtual y confeti dorado -->
+                <div class="action-buttons">
+                    <button id="toastBtn" class="btn-action">🥂 Brindar por el 2027</button>
+                    <button id="confettiBtn" class="btn-action">✨ Celebrar con confeti</button>
+                </div>
+
+                <p class="signature">Con aprecio, ¡Feliz Año Nuevo! ✨</p>
+
+                <!-- 4. Cierre misterioso encadenado -->
+                <div class="reply-section">
+                    <p class="reply-note">Si algún día me necesitas o te provoca conversar, ya sabes dónde encontrarme.</p>
+                    <button id="mysteryBtn" class="btn-reply" style="border: none; cursor: pointer;">¿Adivinas quién soy?</button>
+                    <p id="mysteryText" class="fortune-text"></p>
+                </div>
+            </div>
+        </div>
+
+        <p class="hint">Toca cualquier parte del cielo para lanzar fuegos artificiales</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
